@@ -31,6 +31,14 @@ return {
                     "{C:inactive}(Currently {C:chips}+#1#{C:inactive} Chips)",
                 }
             },
+            j_ace_battery_joker = {
+                name = "Battery Joker",
+                text = {
+                    "{C:attention}Battery{} cards have",
+                    "{C:green}#1#{} in {C:green}#2#{} chance not to lose",
+                    "their {C:green}charge{} when scored",
+                }
+            },
             j_ace_bomb = {
                 name = "Bomb",
                 text = {

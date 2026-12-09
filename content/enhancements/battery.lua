@@ -23,27 +23,36 @@ SMODS.Enhancement({
         end
 
         if context.after and context.cardarea == G.play then
-            card.ability.percent = card.ability.percent - card.ability.percent_lose
+            local target_joker = SMODS.find_card("j_ace_battery_joker")[1]
+            local odds = 1
 
-            G.E_MANAGER:add_event(Event({
-                trigger = 'after',
-                delay = 0.3,
-                func = function()
-                    card.ability.display_percent = card.ability.percent
+            if target_joker then
+                odds = target_joker.ability.extra.odds
+            end
 
-                    if card.ability.percent <= 0 then
-                        SMODS.destroy_cards(card)
-                        delay(0.5)
+            if not SMODS.pseudorandom_probability(card, "battery" .. card.sort_id, 1, odds) or odds == 1 then
+                card.ability.percent = card.ability.percent - card.ability.percent_lose
+
+                G.E_MANAGER:add_event(Event({
+                    trigger = 'after',
+                    delay = 0.3,
+                    func = function()
+                        card.ability.display_percent = card.ability.percent
+
+                        if card.ability.percent <= 0 then
+                            SMODS.destroy_cards(card)
+                            delay(0.5)
+                        end
+                        return true
                     end
-                    return true
-                end
-            }))
+                }))
 
-            if card.ability.percent > 0 then
-                return {
-                    message = "-" .. card.ability.percent_lose .. "%",
-                    colour = G.C.GREEN
-                }
+                if card.ability.percent > 0 then
+                    return {
+                        message = "-" .. card.ability.percent_lose .. "%",
+                        colour = G.C.GREEN
+                    }
+                end
             end
         end
     end,
@@ -58,9 +67,6 @@ SMODS.DrawStep {
 
             if self.children.center then
                 self.children.center:set_sprite_pos({ x = stage, y = 0 })
-            end
-            if self.children.front then
-                self.children.front:set_sprite_pos({ x = stage, y = 0 })
             end
         end
     end,
