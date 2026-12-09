@@ -17,12 +17,14 @@ SMODS.Seal {
     calculate = function(self, card, context)
         if context.remove_playing_cards then
             for _, pcard in ipairs(context.removed) do
-                if pcard == card and #G.consumeables.cards < G.consumeables.config.card_limit then
+                if pcard == card and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
+                    G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
                     G.E_MANAGER:add_event(Event({
                         trigger = 'before',
                         delay = 0.0,
                         func = function()
                             SMODS.add_card({ key = ACE.get_random_card_in_pool("weapon", "silver_seal") })
+                            G.GAME.consumeable_buffer = 0
                         return true
                         end
                     }))

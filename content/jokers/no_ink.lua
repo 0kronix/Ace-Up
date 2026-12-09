@@ -50,13 +50,15 @@ SMODS.Joker {
             local suit_change = {"c_sun", "c_star", "c_moon", "c_world"}
 
             if ACE.in_table(suit_change, context.consumeable.config.center.key) then
-                if G.consumeables.config.card_limit - #G.consumeables.cards then
+                if #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
+                    G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
                     G.E_MANAGER:add_event(Event({
                         trigger = 'after',
                         delay = 0.4,
                         func = function()
                             local new_card = pseudorandom_element(suit_change, "no_ink" .. G.GAME.round_resets.ante)
                             SMODS.add_card{ key = new_card }
+                            G.GAME.consumeable_buffer = 0
                             return true
                         end
                     }))

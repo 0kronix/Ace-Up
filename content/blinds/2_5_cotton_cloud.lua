@@ -29,14 +29,14 @@ SMODS.Blind {
 	disable = function(self)
 		if G.GAME.blind.triggered and G.GAME.round_resets.temp_cotton_cloud_handsize then
 			G.hand:change_size(G.GAME.round_resets.temp_cotton_cloud_handsize)
-            G.GAME.temp_cotton_cloud_handsize = 0
+            G.GAME.round_resets.temp_cotton_cloud_handsize = 0
 		end
 	end,
 
     defeat = function(self)
         if G.GAME.round_resets.temp_cotton_cloud_handsize then
-            G.hand:change_size(G.GAME.temp_cotton_cloud_handsize)
-            G.GAME.temp_cotton_cloud_handsize = 0
+            G.hand:change_size(G.GAME.round_resets.temp_cotton_cloud_handsize)
+            G.GAME.round_resets.temp_cotton_cloud_handsize = 0
         end
     end,
 }

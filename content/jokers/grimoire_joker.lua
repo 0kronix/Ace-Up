@@ -29,7 +29,8 @@ SMODS.Joker {
 
     calculate = function(self, card, context)
         if context.before and context.scoring_name == card.ability.extra.hand_type then
-            if ACE.is_only_different_suits(context.scoring_hand) and G.consumeables.config.card_limit - #G.consumeables.cards then
+            if ACE.is_only_different_suits(context.scoring_hand) and #G.consumeables.cards + G.GAME.consumeable_buffer < G.consumeables.config.card_limit then
+                G.GAME.consumeable_buffer = G.GAME.consumeable_buffer + 1
                 G.E_MANAGER:add_event(Event({
                     trigger = 'after',
                     delay = 0.4,
@@ -37,6 +38,7 @@ SMODS.Joker {
                         local new_card = create_card('Spectral', G.consumeables, nil, nil, nil, nil, nil, 'grimoire')
                         new_card:add_to_deck()
                         G.consumeables:emplace(new_card)
+                        G.GAME.consumeable_buffer = 0
                         return true
                     end
                 }))
