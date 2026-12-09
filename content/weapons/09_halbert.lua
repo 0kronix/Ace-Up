@@ -1,12 +1,12 @@
 SMODS.Consumable {
-    key = "scyphe",
+    key = "halbert",
     set = 'weapon',
 
     atlas = "weapons",
-    pos = { x = 3, y = 3,
+    pos = { x = 0, y = 4,
         layers = {
-            { x = 4, y = 3, },
-            { x = 5, y = 3, },
+            { x = 1, y = 4, },
+            { x = 2, y = 4, },
         }
     },
 
@@ -14,7 +14,7 @@ SMODS.Consumable {
     discovered = true,
 
     config = {
-        extra = { count = 10, rank = "9", price = 1 }
+        extra = { count = 10, rank = "10", hand_size = 1 }
     },
 
     loc_vars = function(self, info_queue, card)
@@ -22,7 +22,7 @@ SMODS.Consumable {
             vars = {
                 card.ability.extra.count,
                 localize(card.ability.extra.rank, 'ranks'),
-                card.ability.extra.percent,
+                card.ability.extra.hand_size,
             }
         }
     end,
@@ -35,14 +35,22 @@ SMODS.Consumable {
                 if card.ability.extra.count ~= 0 then
                     card.ability.extra.count = card.ability.extra.count - 1
 
-                    for _, joker in ipairs(G.jokers.cards) do
-                        joker.ability.extra_value = joker.ability.extra_value + card.ability.extra.price
-                        joker:set_cost()
-                    end
+                    G.E_MANAGER:add_event(Event({
+                        trigger = 'after',
+                        delay = 0.1,
+                        func = function()
+                            G.hand:change_size(card.ability.extra.hand_size)
+                            G.GAME.round_resets.temp_handsize = (G.GAME.round_resets.temp_handsize or 0) + card.ability.extra.hand_size
+                            return true
+                        end
+                    }))
 
                     return {
-                        message = localize('k_val_up'),
-                        colour = G.C.MONEY
+                        message = localize( {
+                            type = "variable",
+                            key = "k_ace_plus_hand_size",
+                            vars = { card.ability.extra.hand_size }
+                        } )
                     }
                 end
             end

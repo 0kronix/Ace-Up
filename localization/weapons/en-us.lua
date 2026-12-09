@@ -56,8 +56,43 @@ return {
                 name = "Scyphe",
                 text = {
                     "Next {C:attention}#1#{} scored {C:attention}#2#s",
-                    "will give {C:money}$#1#{} of {C:attention}sell",
+                    "will give {C:money}$#3#{} of {C:attention}sell",
                     "{C:attention}value{} to all {C:attention}Jokers",
+                }
+            },
+            c_ace_halbert = {
+                name = "Halbert",
+                text = {
+                    "Next {C:attention}#1#{} scored {C:attention}#2#s",
+                    "will give {C:attention}+#3#{} hand size",
+                    "for current round",
+                }
+            },
+            c_ace_bow = {
+                name = "Bow",
+                text = {
+                    "Next {C:attention}#1#{} scored {C:attention}#2#s",
+                    "will have {C:green}#3# in #4#{} chance",
+                    "to create {C:tarot}Tarot{} card",
+                    "{C:inactive}(Must have room)",
+                }
+            },
+            c_ace_staff = {
+                name = "Staff",
+                text = {
+                    "Next {C:attention}#1#{} scored {C:attention}#2#s",
+                    "will have {C:green}#3# in #4#{} chance",
+                    "to create {C:planet}Planet{} card",
+                    "{C:inactive}(Must have room)",
+                }
+            },
+            c_ace_crossbow = {
+                name = "Crossbow",
+                text = {
+                    "Next {C:attention}#1#{} scored {C:attention}#2#s",
+                    "will have {C:green}#3# in #4#{} chance",
+                    "to create {C:spectral}Spectral{} card",
+                    "{C:inactive}(Must have room)",
                 }
             },
         }
